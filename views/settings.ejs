@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-4 md:p-8 text-gray-800">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <a href="/dashboard" class="text-blue-600 hover:underline text-sm font-medium">&larr; Back to Dashboard</a>
+    <h1 class="text-2xl font-bold mt-2">⚙️ Settings</h1>
+  </div>
+
+  <!-- Grid: Department + Designation Side-by-Side -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- Department Card -->
+    <section class="bg-white rounded-xl shadow-md p-6 border border-gray-200">
+      <h2 class="text-xl font-semibold mb-4 text-gray-700 flex items-center gap-2">
+        🏢 Departments
+      </h2>
+
+      <!-- Department Table -->
+      <div class="overflow-x-auto mb-4">
+        <table class="min-w-full text-sm text-left border border-gray-200 rounded">
+          <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+            <tr>
+              <th class="px-4 py-2">ID</th>
+              <th class="px-4 py-2">Name</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% departments.forEach(dep => { %>
+              <tr class="border-t hover:bg-gray-50">
+                <td class="px-4 py-2"><%= dep.id %></td>
+                <td class="px-4 py-2"><%= dep.name %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Department Form -->
+      <form method="POST" action="/add-department" class="flex flex-col gap-3 sm:flex-row">
+        <input type="text" name="name" placeholder="New Department" required
+          class="flex-1 px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-200" />
+        <button type="submit"
+          class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+          Add
+        </button>
+      </form>
+    </section>
+
+    <!-- Designation Card -->
+    <section class="bg-white rounded-xl shadow-md p-6 border border-gray-200">
+      <h2 class="text-xl font-semibold mb-4 text-gray-700 flex items-center gap-2">
+        🎓 Designations
+      </h2>
+
+      <!-- Designation Table -->
+      <div class="overflow-x-auto mb-4">
+        <table class="min-w-full text-sm text-left border border-gray-200 rounded">
+          <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+            <tr>
+              <th class="px-4 py-2">ID</th>
+              <th class="px-4 py-2">Name</th>
+              <th class="px-4 py-2">Department</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% designations.forEach(des => { %>
+              <tr class="border-t hover:bg-gray-50">
+                <td class="px-4 py-2"><%= des.id %></td>
+                <td class="px-4 py-2"><%= des.name %></td>
+                <td class="px-4 py-2"><%= des.department_name %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Designation Form -->
+      <form method="POST" action="/add-designation" class="grid gap-3 sm:grid-cols-3">
+        <input type="text" name="name" placeholder="New Designation" required
+          class="px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-200" />
+        
+        <select name="department_id" required
+          class="px-4 py-2 border border-gray-300 rounded-md bg-white shadow-sm focus:ring-2 focus:ring-blue-200">
+          <% departments.forEach(dep => { %>
+            <option value="<%= dep.id %>"><%= dep.name %></option>
+          <% }); %>
+        </select>
+
+        <button type="submit"
+          class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+          Add
+        </button>
+      </form>
+    </section>
+
+  </div>
+
+</body>
+</html>

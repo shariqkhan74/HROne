@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Profile</title>
+  <style>
+    body { font-family: Arial; padding: 40px; background: #eef1f4; }
+    .card { background: white; padding: 20px; max-width: 700px; margin: auto; border-radius: 10px; position: relative; }
+    h2 { margin-bottom: 20px; text-align: center; }
+    p { margin: 20px 0; }
+    .buttons { margin-top: 20px; }
+    button { padding: 10px 15px; margin-right: 10px; border: none; border-radius: 5px; cursor: pointer; }
+    .edit { background: #007bff; color: white; }
+    .letter { background: #17a2b8; color: white; }
+    .appraisal { background: #28a745; color: white; position: absolute; top: 20px; right: 20px; }
+    .back { background: #6c757d; color: white; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2><%= employee.name %>'s Profile</h2>
+    <button class="appraisal" onclick="location.href='/employee/appraisal-calculator/<%= employee.id %>'">Appraisal</button>
+    <p><strong>Emp ID:</strong> <%= employee.id %></p>
+    <p><strong>Email:</strong> <%= employee.email %></p>
+    <p><strong>Mobile:</strong> <%= employee.mobile %></p>
+    <p><strong>Address:</strong> <%= employee.address %></p>
+    <p><strong>Date of Birth:</strong> <%= new Date(employee.dob).toLocaleDateString() %></p>
+    <p><strong>Aadhar Number:</strong> <%= employee.aadhar %></p>
+    <p><strong>Pan Card Number:</strong> <%= employee.pan %></p>
+    <p><strong>Date of Joining:</strong> <%= new Date(employee.doj).toLocaleDateString() %></p>
+    <p><strong>Salary:</strong> <%= employee.salary %></p>
+    <p><strong>Department:</strong> <%= employee.department %></p>
+    <p><strong>Designation:</strong> <%= employee.designation %></p>
+    <p><strong>Report To:</strong> <%= employee.report_to_name %></p>
+
+    <div class="buttons">
+      <button class="edit" onclick="location.href='/employee/edit/<%= employee.id %>'">Edit</button>
+      <button class="letter" onclick="window.open('/employee/appointment-letter/<%= employee.id %>?preview=true', '_blank')">
+        View Appointment Letter
+      </button>
+      <button class="letter" onclick="window.location.href='/employee/appointment-letter/<%= employee.id %>'">
+        Download Appointment Letter
+      </button>
+      <button class="back" onclick="window.history.back();">Back</button>
+    </div>
+  </div>
+</body>
+</html>

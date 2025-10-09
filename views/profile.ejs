@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Profile</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f3f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 26px;
+      color: #343a40;
+    }
+
+    .info {
+      margin-bottom: 15px;
+    }
+
+    .info label {
+      font-weight: 600;
+      display: block;
+      color: #495057;
+      margin-bottom: 4px;
+    }
+
+    .info div {
+      font-size: 16px;
+      color: #212529;
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .actions button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+    }
+
+    .password-btn { background-color: #57aaf8; }
+    .back-btn { background-color: #6c757d; }
+
+    .actions button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>User Profile</h2>
+    <div class="info">
+      <label>Name</label>
+      <div><%= userDetails.name %></div>
+    </div>
+    <div class="info">
+      <label>Email</label>
+      <div><%= userDetails.email %></div>
+    </div>
+    <div class="info">
+      <label>Designation</label>
+      <div><%= userDetails.designation %></div>
+    </div>
+    <div class="actions">
+      <button class="password-btn" onclick="location.href='/change-password'">Change Password</button>
+      <button class="back-btn" onclick="location.href='/dashboard'">Back</button>
+    </div>
+  </div>
+</body>
+</html>

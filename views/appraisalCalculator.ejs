@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Appraisal Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #eef1f4;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      max-width: 700px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    input[readonly] {
+      background: #f8f9fa;
+      cursor: not-allowed;
+    }
+    .buttons {
+      margin-top: 20px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+    .calculate {
+      background: #007bff;
+    }
+    .calculate:hover {
+      background: #0056b3;
+    }
+    .back {
+      background: #6c757d;
+    }
+    .back:hover {
+      background: #5a6268;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }  
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      background: #e9ecef;
+      border-radius: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Employee Appraisal Calculator</h2>
+    <div class="form-group">
+      <label for="name">Employee Name</label>
+      <input type="text" id="name" value="<%= employee.name %>" readonly>
+    </div>
+    <div class="form-group">
+      <label for="salary">Current Salary (Rs.)</label>
+      <input type="number" id="salary" name="currentSalary" value="<%= employee.salary %>" readonly>
+    </div>
+    <div class="form-group">
+      <label for="points">Performance Points (0-100)</label>
+      <input type="number" id="points" name="points" min="0" max="100" required>
+    </div>
+    <div class="form-group">
+      <label for="increment">Increment Percentage (%)</label>
+      <input type="number" id="increment" name="increment" step="0.01" required>
+    </div>
+    <div class="form-group">
+      <label for="appraisalSalary">Appraisal Salary (Rs.)</label>
+      <input type="text" id="appraisalSalary" name="appraisalSalary" readonly>
+    </div>
+    <div id="error" class="error"></div>
+    <div id="result" class="result"></div>
+    <div class="buttons">
+      <button type="button" class="calculate" onclick="calculateAppraisal()">Calculate</button>
+      <button class="back" onclick="window.history.back(); return false;">Back</button>
+    </div>
+  </div>
+  <script>
+    function calculateAppraisal() {
+      const salaryInput = document.getElementById('salary');
+      const pointsInput = document.getElementById('points');
+      const incrementInput = document.getElementById('increment');
+      const appraisalSalaryInput = document.getElementById('appraisalSalary');
+      const resultDiv = document.getElementById('result');
+      const errorDiv = document.getElementById('error');
+
+      const salary = parseFloat(salaryInput.value);
+      let increment = parseFloat(incrementInput.value);
+      const points = parseFloat(pointsInput.value);
+
+      errorDiv.textContent = '';
+      resultDiv.style.display = 'none';
+      if (isNaN(salary) || salary <= 0) {
+        errorDiv.textContent = 'Please enter a valid salary.';
+        console.error('Invalid salary:', salaryInput.value);
+        return;
+      }
+      if (isNaN(increment) && !isNaN(points)) {
+        if (points < 0 || points > 100) {
+          errorDiv.textContent = 'Points must be between 0 and 100.';
+          console.error('Invalid points:', pointsInput.value);
+          return;
+        }
+        increment = points / 10;
+        incrementInput.value = increment.toFixed(2);
+      } else if (isNaN(increment) || increment < 0) {
+        errorDiv.textContent = 'Please enter a valid increment percentage.';
+        console.error('Invalid increment:', incrementInput.value);
+        return;
+      }
+      const appraisalSalary = salary + (salary * increment / 100);
+      appraisalSalaryInput.value = appraisalSalary.toFixed(2);
+      resultDiv.textContent = `Appraisal Salary: Rs. ${appraisalSalary.toFixed(2)} (Increment: ${increment.toFixed(2)}%)`;
+      resultDiv.style.display = 'block';
+    }
+    document.getElementById('points').addEventListener('input', function() {
+      const points = parseFloat(this.value);
+      const incrementInput = document.getElementById('increment');
+      if (!isNaN(points) && points >= 0 && points <= 100) {
+        const increment = points / 10;
+        incrementInput.value = increment.toFixed(2);
+      } else {
+        incrementInput.value = '';
+      }
+    });
+    document.getElementById('increment').addEventListener('input', function() {
+      calculateAppraisal();
+    });
+  </script>
+</body>
+</html>
